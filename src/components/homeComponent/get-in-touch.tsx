@@ -11,10 +11,12 @@ import {
 } from "@/lib/forms/contact-simple";
 import { notifyError, notifySuccess } from "@/lib/notify";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { AnimateBtn } from "../animate-btn";
+import { SeasonSectionDecor } from "@/components/season/season-section-decor";
+import { GetInTouchSeasonGreeting } from "@/components/homeComponent/get-in-touch-season-greeting";
+import { GetInTouchTree } from "@/components/homeComponent/get-in-touch-tree";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -56,25 +58,20 @@ export function GetInTouch() {
   });
 
   return (
-    <section className="bg-[#ffffff] text-white">
+    <section className="relative overflow-visible bg-[#ffffff] text-white">
+      <SeasonSectionDecor variant="gingerbread" />
       <div className="mx-auto w-full max-w-[1280px] px-6 py-14 md:py-16  !pt-1">
-        <div className="mx-auto grid md:grid-cols-[0.6fr_1.1fr]">
+        <div className="get-in-touch-grid mx-auto grid md:grid-cols-[0.6fr_1.1fr]">
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.72, ease: EASE }}
-            className="relative min-h-[300px] md:min-h-[620px]"
+            className="get-in-touch-art-panel relative min-h-[300px] overflow-hidden bg-[#070C18] md:min-h-[620px]"
           >
-            <Image
-              src="/get-in-touch-support.png"
-              alt="Customer support specialist with headset at workstation"
-              fill
-              quality={90}
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 50vw"
-              priority
-            />
+            <GetInTouchTree>
+              <GetInTouchSeasonGreeting />
+            </GetInTouchTree>
           </motion.div>
 
           <motion.div

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SeasonSectionDecor } from "@/components/season/season-section-decor";
 
 type TrustedClientLogo = {
   src: string;
@@ -44,8 +45,12 @@ export function TrustedClient() {
   const loop = [...logos, ...logos];
 
   return (
-    <section className="bg-white py-16 md:py-24" aria-labelledby="trusted-clients-heading">
-      <div className="mx-auto max-w-6xl px-6 text-center">
+    <section
+      className="relative overflow-visible bg-white py-16 md:py-24"
+      aria-labelledby="trusted-clients-heading"
+    >
+      <SeasonSectionDecor variant="candy-cane" />
+      <div className="relative z-10 mx-auto max-w-6xl px-6 text-center">
         <h2
           id="trusted-clients-heading"
           className="text-3xl font-semibold leading-tight text-[#1C4863] md:text-4xl lg:text-[42px] mb-[80px]"

@@ -11,6 +11,8 @@ import { TruckRequestFormModal } from "@/components/request-form/truck-request-f
 import { WarehouseRequestFormModal } from "@/components/request-form/warehouse-request-form-modal";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { HeroSnowCanvas } from "@/components/season/hero-snow-canvas";
+import { SeasonHeroDanglingOrnaments } from "@/components/season/season-hero-dangling-ornaments";
+import { SeasonHeroGlow } from "@/components/season/season-hero-glow";
 import { HAUL_BOOK_TRUCK_EVENT } from "@/lib/season-design";
 import { AnimateBtn } from "../animate-btn";
 import { ScrollMouseIcon } from "../scroll-mouse-icon";
@@ -217,6 +219,8 @@ export function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
         </AnimatePresence>
       </div>
       <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/45 to-slate-950/10" />
+      <SeasonHeroGlow />
+      <SeasonHeroDanglingOrnaments />
 
       <div
         ref={heroContentRef}

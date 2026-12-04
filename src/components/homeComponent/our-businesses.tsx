@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { AnimateBtn } from "@/components/animate-btn";
 import { ScrollRevealParagraph } from "@/components/scroll-reveal-paragraph";
+import { SeasonSectionDecor } from "@/components/season/season-section-decor";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -15,8 +16,9 @@ const businessActions = [
 
 export function OurBusinesses() {
   return (
-    <section id="solutions" className="bg-[#f5f7f9]">
-      <div className="mx-auto w-full max-w-[1280px] px-6 py-12 md:py-14">
+    <section id="solutions" className="relative overflow-visible bg-[#f5f7f9]">
+      <SeasonSectionDecor variant="wreath" />
+      <div className="mx-auto w-full max-w-[1280px] px-6 py-12 md:py-14 md:pr-28 lg:pr-6">
         <ScrollRevealParagraph className="max-w-5xl text-3xl font-medium leading-tight text-haul-navy md:text-[48px]">
           We deliver haulage and warehousing for businesses - and put partner
           assets to work.

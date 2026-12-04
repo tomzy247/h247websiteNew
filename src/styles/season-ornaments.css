@@ -1,0 +1,1046 @@
+/* ─── Business carousel garland (single, peeking from top) ─── */
+
+.season-carousel-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 15;
+  width: 100%;
+  height: clamp(3.25rem, 12vw, 5.75rem);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 82%,
+    transparent 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .season-carousel-garland {
+    height: clamp(3.5rem, 10vw, 6.25rem);
+  }
+}
+
+.season-carousel-garland__track {
+  position: absolute;
+  left: -8%;
+  top: 0;
+  width: 116%;
+  height: 100%;
+  will-change: transform;
+}
+
+.season-carousel-garland__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 3px 8px rgba(15, 30, 45, 0.14));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-carousel-garland__track {
+    transform: none !important;
+  }
+}
+
+/* ─── Hero ornament cluster (sprite swing) ───────────────── */
+
+.season-hero-dangles {
+  padding: 0 0.85rem 0 0;
+}
+
+@media (min-width: 1024px) {
+  .season-hero-dangles {
+    padding: 0 1.75rem 0 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .season-hero-dangles {
+    display: none;
+  }
+}
+
+.season-hero-dangles__cluster-wrap {
+  display: block;
+}
+
+.season-hero-ornament-cluster {
+  position: relative;
+  display: block;
+  width: min(42vw, 320px);
+  aspect-ratio: 320 / 300;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.season-hero-ornament-cluster:focus-visible {
+  outline: 2px solid var(--xmas-gold);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+.season-hero-ornament-cluster__pieces {
+  position: absolute;
+  inset: 0;
+}
+
+.season-hero-ornament-cluster__rail {
+  position: absolute;
+  top: 0;
+  left: 6%;
+  right: 6%;
+  z-index: 6;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    #8b6914 0%,
+    #e8c56a 20%,
+    #f5e6b8 50%,
+    #e8c56a 80%,
+    #8b6914 100%
+  );
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.season-hero-ornament-piece {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+}
+
+.season-hero-ornament-piece__swing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+
+.season-hero-ornament-piece__swing--physics {
+  /* rotation set by rAF (damped pendulum) */
+}
+
+/* Shared gold beaded hanger — same for every bauble */
+.season-hero-ornament-piece__hanger {
+  position: relative;
+  flex-shrink: 0;
+  width: 2px;
+  margin: 0 auto;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    180deg,
+    #f5e6b8 0 2px,
+    #b8860b 2px 4px,
+    #e8c56a 4px 7px,
+    #8b6914 7px 8px
+  );
+  box-shadow:
+    0 0 1px rgba(0, 0, 0, 0.45),
+    1px 0 0 rgba(255, 255, 255, 0.25);
+}
+
+.season-hero-ornament-piece__hanger::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 10px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 2px 2px 4px 4px;
+  background: linear-gradient(180deg, #e4c04a 0%, #9a7420 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.season-hero-ornament-piece__ball {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  margin-top: 1px;
+  overflow: visible;
+}
+
+.season-hero-ornament-piece__ball-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: top center;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.32));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-hero-ornament-piece__swing {
+    transform: none;
+  }
+}
+
+/* ─── IOS cards — hover stars (season) ───────────────────── */
+
+.season-card-hover-stars {
+  position: absolute;
+  inset: -6px;
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.group:hover .season-card-hover-stars,
+.group:focus-within .season-card-hover-stars {
+  opacity: 1;
+}
+
+.season-card-hover-stars__star {
+  position: absolute;
+  line-height: 1;
+  color: var(--xmas-gold, #e6b450);
+  text-shadow: 0 0 10px rgba(230, 180, 80, 0.55);
+  animation: season-card-star-drift ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes season-card-star-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(0.85) rotate(0deg);
+    opacity: 0.45;
+  }
+
+  33% {
+    transform: translate(5px, -7px) scale(1.05) rotate(12deg);
+    opacity: 1;
+  }
+
+  66% {
+    transform: translate(-6px, -4px) scale(0.95) rotate(-10deg);
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-card-hover-stars__star {
+    animation: none;
+    opacity: 0.75;
+  }
+}
+
+/* ─── Get in touch — twinkling tree lights ───────────────── */
+
+.get-in-touch-tree__frame {
+  aspect-ratio: 374 / 468;
+  width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+@media (min-width: 768px) {
+  .get-in-touch-tree__frame {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+.get-in-touch-tree__frame--season {
+  transform: scale(0.94);
+  transform-origin: center bottom;
+}
+
+@media (min-width: 768px) {
+  .get-in-touch-tree__frame--season {
+    transform: scale(0.92);
+    transform-origin: center center;
+  }
+}
+
+.get-in-touch-tree__frame--season .get-in-touch-tree__lights {
+  opacity: 0.5;
+}
+
+.get-in-touch-season-greeting {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 6;
+  width: min(92%, 17.5rem);
+  max-width: calc(100% - 0.5rem);
+}
+
+.get-in-touch-season-greeting__card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(7, 12, 24, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  transform: translateY(calc(100% - 2.65rem));
+  transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    background 0.35s ease;
+  will-change: transform;
+}
+
+.get-in-touch-grid:hover .get-in-touch-season-greeting__card,
+.get-in-touch-grid:focus-within .get-in-touch-season-greeting__card {
+  transform: translateY(0);
+  border-color: rgba(230, 180, 80, 0.35);
+  background: rgba(7, 12, 24, 0.58);
+}
+
+.get-in-touch-season-greeting__flakes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.get-in-touch-season-greeting__flake {
+  position: absolute;
+  top: -14px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.35) 45%,
+    transparent 70%
+  );
+  opacity: 0;
+  animation-name: get-in-touch-greeting-flake-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+.get-in-touch-grid:hover .get-in-touch-season-greeting__flake,
+.get-in-touch-grid:focus-within .get-in-touch-season-greeting__flake {
+  animation-play-state: running;
+}
+
+@keyframes get-in-touch-greeting-flake-drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate(18px, 9.5rem) rotate(160deg);
+    opacity: 0;
+  }
+}
+
+.get-in-touch-season-greeting__content {
+  position: relative;
+  z-index: 1;
+  padding: 0.85rem 1rem 1.1rem;
+}
+
+@media (min-width: 768px) {
+  .get-in-touch-season-greeting {
+    width: min(88%, 19rem);
+  }
+
+  .get-in-touch-season-greeting__content {
+    padding: 1rem 1.15rem 1.25rem;
+  }
+}
+
+.get-in-touch-season-greeting__eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(230, 180, 80, 0.95);
+}
+
+.get-in-touch-season-greeting__eyebrow .star {
+  margin-right: 0.35rem;
+  font-size: 0.75rem;
+}
+
+.get-in-touch-season-greeting__title {
+  margin: 0.5rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #fff8ef;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .get-in-touch-season-greeting__title {
+    font-size: 1.35rem;
+  }
+}
+
+.get-in-touch-season-greeting__line {
+  margin: 0.55rem 0 0;
+  max-width: none;
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.get-in-touch-season-greeting__signoff {
+  margin: 0.75rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(230, 180, 80, 0.88);
+}
+
+.get-in-touch-season-greeting__signoff::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  margin-bottom: 0.65rem;
+  background: linear-gradient(
+    90deg,
+    rgba(230, 180, 80, 0.85),
+    rgba(230, 180, 80, 0.15)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .get-in-touch-season-greeting__card {
+    transform: translateY(0);
+    transition: none;
+  }
+
+  .get-in-touch-season-greeting__flake {
+    display: none;
+  }
+}
+
+.get-in-touch-tree__lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.get-in-touch-tree__spark {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    #fffef5 0%,
+    #ffe9a8 38%,
+    rgba(255, 200, 80, 0.35) 62%,
+    transparent 72%
+  );
+  box-shadow:
+    0 0 5px 1px rgba(255, 220, 140, 0.85),
+    0 0 14px 2px rgba(255, 190, 80, 0.35);
+  mix-blend-mode: screen;
+  animation: get-in-touch-tree-twinkle ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes get-in-touch-tree-twinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: translate(-50%, -50%) scale(0.75);
+  }
+
+  18% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  32% {
+    opacity: 0.2;
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+
+  52% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+
+  68% {
+    opacity: 0.15;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+
+  84% {
+    opacity: 0.88;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .get-in-touch-tree__spark {
+    animation: none;
+    opacity: 0.55;
+  }
+}
+
+/* ─── Dangling hero gift ─────────────────────────────────── */
+
+.season-dangling-gift {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 108px;
+  perspective: 900px;
+  position: relative;
+}
+
+.season-dangling-gift--rail {
+  width: 76px;
+}
+
+.season-dangling-gift--rail .season-dangling-gift__swing {
+  transform-origin: 50% calc(-1 * var(--dangle-string, 72px));
+}
+
+.season-dangling-gift__string--rail {
+  height: var(--dangle-string, 72px);
+}
+
+/* Ground the gift in the hero photo */
+.season-dangling-gift--real::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 140px;
+  height: 140px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 210, 140, 0.22) 0%,
+    rgba(230, 180, 80, 0.08) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.season-dangling-gift--real::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 72px;
+  height: 14px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.45) 0%, transparent 72%);
+  filter: blur(2px);
+  pointer-events: none;
+  z-index: 0;
+  animation: season-gift-shadow 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes season-gift-shadow {
+  0%,
+  100% {
+    transform: translateX(calc(-50% - 6px)) scaleX(0.92);
+    opacity: 0.75;
+  }
+
+  50% {
+    transform: translateX(calc(-50% + 6px)) scaleX(1.05);
+    opacity: 0.9;
+  }
+}
+
+.season-dangling-gift--real .season-dangling-gift__trigger {
+  position: relative;
+  z-index: 1;
+}
+
+.season-dangling-gift__bauble {
+  width: 88px !important;
+  max-width: 88px;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.season-dangling-gift__bauble--lg {
+  width: 62px !important;
+  max-width: 62px;
+}
+
+.season-dangling-gift__bauble--md {
+  width: 56px !important;
+  max-width: 56px;
+}
+
+.season-dangling-gift__bauble--sm {
+  width: 48px !important;
+  max-width: 48px;
+}
+
+.season-dangling-gift__trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.season-dangling-gift__trigger:focus-visible {
+  outline: 2px solid var(--xmas-gold);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.season-dangling-gift__string {
+  display: block;
+  width: 2px;
+  height: 36px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(200, 200, 200, 0.55) 40%,
+    #c8942a 100%
+  );
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+
+.season-dangling-gift__swing {
+  display: block;
+  transform-origin: 50% -36px;
+  animation: season-gift-swing 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transition: filter 0.25s ease;
+  will-change: transform;
+}
+
+.season-dangling-gift__trigger:hover .season-dangling-gift__swing,
+.season-dangling-gift__trigger:focus-visible .season-dangling-gift__swing {
+  animation-duration: 2.2s;
+}
+
+.season-dangling-gift__trigger:hover .season-dangling-gift__bauble,
+.season-dangling-gift__trigger:focus-visible .season-dangling-gift__bauble {
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.58))
+    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes season-gift-swing {
+  0%,
+  100% {
+    transform: rotate(-9deg) translateX(-3px);
+  }
+
+  25% {
+    transform: rotate(4deg) translateX(1px);
+  }
+
+  50% {
+    transform: rotate(9deg) translateX(3px);
+  }
+
+  75% {
+    transform: rotate(-4deg) translateX(-1px);
+  }
+}
+
+/* ─── Section ornaments ───────────────────────────────────── */
+
+.season-ornament {
+  position: absolute;
+  z-index: 5;
+}
+
+.season-ornament-photo {
+  display: block;
+  height: auto;
+  image-rendering: auto;
+  filter: drop-shadow(0 10px 18px rgba(15, 30, 45, 0.32))
+    drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
+}
+
+.season-ornament::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 70%;
+  height: 8px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(15, 30, 45, 0.2) 0%, transparent 75%);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.season-ornament--wreath {
+  top: 0.35rem;
+  right: clamp(0.35rem, 2.5vw, 1.25rem);
+  left: auto;
+  width: clamp(72px, 22vw, 168px);
+  animation: season-ornament-float 6s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  .season-ornament--wreath {
+    top: 0.5rem;
+    width: clamp(96px, 14vw, 168px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .season-ornament--wreath {
+    top: 0.65rem;
+    right: 1.5rem;
+    width: 168px;
+  }
+}
+
+.season-ornament--fairy-lights {
+  top: 0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  opacity: 1;
+}
+
+.season-ornament-garland {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.season-ornament-garland__item {
+  width: 52px !important;
+}
+
+.season-ornament-garland__item--sm {
+  width: 40px !important;
+  margin-bottom: 0.15rem;
+}
+
+.season-ornament--bells {
+  top: -0.65rem;
+  left: clamp(0.25rem, 2vw, 1rem);
+  right: auto;
+  width: clamp(52px, 15vw, 96px);
+  z-index: 8;
+  transform-origin: 50% 0%;
+}
+
+@media (min-width: 768px) {
+  .season-ornament--bells {
+    top: -0.85rem;
+    left: 1rem;
+    width: clamp(72px, 9vw, 96px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .season-ornament--bells {
+    top: -1rem;
+    left: 1.25rem;
+    width: 96px;
+  }
+}
+
+.season-ornament--bells.season-ornament--interactive:hover {
+  transform: none;
+}
+
+.season-ornament--bells .season-ornament__sway {
+  display: block;
+  transform-origin: 50% 0%;
+  animation: season-bells-wiggle 2.1s ease-in-out infinite;
+}
+
+.season-ornament--bells.season-ornament--interactive:hover .season-ornament__sway {
+  animation-duration: 1.35s;
+}
+
+@keyframes season-bells-wiggle {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+
+  25% {
+    transform: rotate(8deg);
+  }
+
+  50% {
+    transform: rotate(-5deg);
+  }
+
+  75% {
+    transform: rotate(6deg);
+  }
+}
+
+.season-ornament--bow {
+  top: -0.35rem;
+  right: clamp(0.1rem, 1vw, 0.5rem);
+  left: auto;
+  width: clamp(47px, 12vw, 99px);
+  z-index: 5;
+  transform-origin: 50% 0%;
+}
+
+.season-ornament--bow.season-ornament--interactive {
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .season-ornament--bow {
+    top: -0.15rem;
+    right: 0.65rem;
+    width: clamp(67px, 8vw, 99px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .season-ornament--bow {
+    top: 0.25rem;
+    right: 0.85rem;
+    width: 99px;
+  }
+}
+
+.season-ornament--bow.season-ornament--interactive:hover {
+  transform: none;
+}
+
+.season-ornament--bow .season-ornament__sway {
+  display: block;
+  transform-origin: 50% 0%;
+  animation: season-gift-swing 4.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.season-ornament--bow.season-ornament--interactive:hover .season-ornament__sway {
+  animation-duration: 2.8s;
+}
+
+.season-ornament--bow .season-ornament-photo {
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.42))
+    drop-shadow(0 4px 10px rgba(0, 0, 0, 0.28));
+}
+
+.season-ornament--candy-cane {
+  top: 0.35rem;
+  left: clamp(0.25rem, 2vw, 1rem);
+  right: auto;
+  width: clamp(52px, 14vw, 63px);
+  z-index: 6;
+  transform-origin: 50% 0%;
+}
+
+@media (min-width: 768px) {
+  .season-ornament--candy-cane {
+    top: 0.5rem;
+    left: 1rem;
+    width: clamp(58px, 7vw, 63px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .season-ornament--candy-cane {
+    top: 0.65rem;
+    left: 1.25rem;
+    width: 63px;
+  }
+}
+
+.season-ornament--candy-cane.season-ornament--interactive:hover {
+  transform: none;
+}
+
+.season-ornament--candy-cane .season-ornament__sway {
+  display: block;
+  transform-origin: 50% 0%;
+  animation: season-gift-swing 4.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.season-ornament--candy-cane.season-ornament--interactive:hover
+  .season-ornament__sway {
+  animation-duration: 3s;
+}
+
+.season-ornament--bauble {
+  top: 0.35rem;
+  right: clamp(0.25rem, 2vw, 1rem);
+  left: auto;
+  width: clamp(64px, 18vw, 112px);
+  z-index: 6;
+  transform-origin: 50% 0%;
+}
+
+@media (min-width: 768px) {
+  .season-ornament--bauble {
+    top: 0.5rem;
+    right: 1rem;
+    width: clamp(80px, 11vw, 112px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .season-ornament--bauble {
+    top: 0.65rem;
+    right: 1.25rem;
+    width: 112px;
+  }
+}
+
+.season-ornament--bauble.season-ornament--interactive:hover
+  .season-ornament__sway {
+  animation-duration: 3.2s;
+}
+
+.season-ornament--bauble .season-ornament-photo {
+  filter: drop-shadow(0 10px 18px rgba(15, 30, 45, 0.24))
+    drop-shadow(0 3px 6px rgba(0, 0, 0, 0.12));
+}
+
+.season-ornament--gingerbread {
+  bottom: 1.25rem;
+  left: 0.75rem;
+  width: min(36vw, 132px);
+  z-index: 6;
+}
+
+.season-ornament--gingerbread .season-ornament-photo {
+  filter: drop-shadow(0 12px 22px rgba(15, 30, 45, 0.28))
+    drop-shadow(0 4px 8px rgba(0, 0, 0, 0.14));
+}
+
+.season-ornament--gingerbread.season-ornament--interactive:hover {
+  transform: none;
+}
+
+.season-ornament--gingerbread .season-ornament__sway {
+  display: block;
+  transform-origin: 50% 100%;
+  animation: season-gift-bounce 2.6s ease-in-out infinite;
+}
+
+.season-ornament--gingerbread.season-ornament--interactive:hover
+  .season-ornament__sway {
+  animation-duration: 1.65s;
+}
+
+@keyframes season-gift-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  35% {
+    transform: translateY(-14px);
+  }
+
+  55% {
+    transform: translateY(-5px);
+  }
+
+  70% {
+    transform: translateY(-9px);
+  }
+}
+
+.season-ornament__swing {
+  transform-origin: 50% 0;
+}
+
+.season-ornament--bauble .season-ornament__sway {
+  display: block;
+  transform-origin: 50% 0%;
+  animation: season-gift-swing 5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.season-ornament--bauble.season-ornament--interactive:hover {
+  transform: none;
+}
+
+.season-ornament--interactive {
+  pointer-events: auto;
+  cursor: default;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.season-ornament--interactive:hover {
+  transform: scale(1.06) rotate(-1deg);
+}
+
+.season-ornament--interactive:hover .season-ornament-photo {
+  filter: drop-shadow(0 12px 22px rgba(15, 30, 45, 0.34));
+}
+
+@keyframes season-ornament-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@media (max-width: 1023px) {
+  .season-dangling-gift {
+    display: none;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-dangling-gift__swing,
+  .season-ornament__swing,
+  .season-ornament--wreath,
+  .season-ornament--bells .season-ornament__sway,
+  .season-ornament--bow .season-ornament__sway,
+  .season-ornament--bauble .season-ornament__sway,
+  .season-ornament--candy-cane .season-ornament__sway,
+  .season-ornament--gingerbread .season-ornament__sway {
+    animation: none;
+  }
+
+  .season-dangling-gift__swing {
+    transform: rotate(0);
+  }
+}

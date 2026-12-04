@@ -7,6 +7,8 @@ import { PostHogProvider } from "@/components/posthog-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SeasonDesignProvider } from "@/components/season/season-design-provider";
+import { SeasonWarmAmbience } from "@/components/season/season-warm-ambience";
+import { SeasonSubtlePageDecor } from "@/components/season/season-subtle-page-decor";
 import { SeasonEntryLoader } from "@/components/season/season-entry-loader";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { ZohoSalesIQ } from "@/components/zoho-salesiq";
@@ -134,13 +136,15 @@ export default function RootLayout({
       </head>
       <body>
         <SeasonDesignProvider enabled={seasonDesign}>
+          <SeasonWarmAmbience />
           <Suspense fallback={null}>
             <PostHogProvider />
           </Suspense>
           <SeasonEntryLoader />
           <AppToaster />
           <SiteHeader />
-          {children}
+          <SeasonSubtlePageDecor />
+          <div className="relative z-[1]">{children}</div>
           <SiteFooter />
           <WhatsAppFab />
           <ZohoSalesIQ />
