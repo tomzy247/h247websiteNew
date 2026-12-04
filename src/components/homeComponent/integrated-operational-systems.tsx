@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ScrollRevealParagraph } from "@/components/scroll-reveal-paragraph";
+import { SeasonCardHoverStars } from "@/components/season/season-card-hover-stars";
+import { SeasonSectionDecor } from "@/components/season/season-section-decor";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -32,7 +34,8 @@ const cards = [
 
 export function IntegratedOperationalSystems() {
   return (
-    <section className="bg-white">
+    <section className="relative overflow-visible bg-white">
+      <SeasonSectionDecor variant="bells" />
       <div className="mx-auto w-full max-w-[1280px] px-6 py-14 md:py-16 !pb-8">
         <ScrollRevealParagraph
           transitionDuration={3.65}
@@ -59,6 +62,7 @@ export function IntegratedOperationalSystems() {
               transition={{ duration: 0.65, ease: EASE, delay: index * 0.1 }}
               className="group relative flex min-h-0 flex-col overflow-visible"
             >
+              <SeasonCardHoverStars />
               <span
                 aria-hidden
                 className="pointer-events-none absolute -left-[4px] -top-[4px] z-20 h-[2px] w-[46%] origin-left scale-x-0 bg-[#1C4863] transition-transform duration-500 ease-out group-hover:scale-x-100"

@@ -30,7 +30,7 @@ export function createHeroSnow(
   let density = 0.75;
   const targetDensity = 0.85;
   let lights = 0;
-  const targetLights = 0.45;
+  const targetLights = 0.52;
   let wind = 0;
 
   type Flake = {
@@ -38,12 +38,14 @@ export function createHeroSnow(
     y: number;
     z: number;
     near: boolean;
+    crystal: boolean;
     r: number;
     a: number;
     vy: number;
     ph: number;
     sw: number;
     vis: number;
+    rot: number;
   };
 
   type Orb = {
@@ -60,7 +62,7 @@ export function createHeroSnow(
   const flakes: Flake[] = [];
   const orbs: Orb[] = [];
 
-  const sprite = (() => {
+  const softSprite = (() => {
     const c = document.createElement("canvas");
     c.width = 64;
     c.height = 64;
@@ -68,11 +70,55 @@ export function createHeroSnow(
     if (!g) return c;
     const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
     gr.addColorStop(0, "rgba(255,255,255,1)");
-    gr.addColorStop(0.35, "rgba(255,255,255,.9)");
-    gr.addColorStop(0.6, "rgba(255,255,255,.25)");
+    gr.addColorStop(0.35, "rgba(255,255,255,.88)");
+    gr.addColorStop(0.6, "rgba(255,255,255,.22)");
     gr.addColorStop(1, "rgba(255,255,255,0)");
     g.fillStyle = gr;
     g.fillRect(0, 0, 64, 64);
+    return c;
+  })();
+
+  const crystalSprite = (() => {
+    const c = document.createElement("canvas");
+    const size = 48;
+    c.width = size;
+    c.height = size;
+    const g = c.getContext("2d");
+    if (!g) return c;
+    const cx = size / 2;
+    const cy = size / 2;
+    const arms = 6;
+    g.strokeStyle = "rgba(255,255,255,0.92)";
+    g.lineCap = "round";
+    for (let a = 0; a < arms; a++) {
+      const ang = (a / arms) * Math.PI * 2;
+      const len = 18;
+      g.lineWidth = 1.1;
+      g.beginPath();
+      g.moveTo(cx, cy);
+      g.lineTo(cx + Math.cos(ang) * len, cy + Math.sin(ang) * len);
+      g.stroke();
+      const branch = len * 0.42;
+      const bx = cx + Math.cos(ang) * branch;
+      const by = cy + Math.sin(ang) * branch;
+      const side = ang + Math.PI / 2;
+      g.lineWidth = 0.75;
+      g.beginPath();
+      g.moveTo(bx, by);
+      g.lineTo(bx + Math.cos(side) * 5, by + Math.sin(side) * 5);
+      g.stroke();
+      g.beginPath();
+      g.moveTo(bx, by);
+      g.lineTo(bx - Math.cos(side) * 5, by - Math.sin(side) * 5);
+      g.stroke();
+    }
+    const gr = g.createRadialGradient(cx, cy, 0, cx, cy, 6);
+    gr.addColorStop(0, "rgba(255,255,255,0.95)");
+    gr.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gr;
+    g.beginPath();
+    g.arc(cx, cy, 5, 0, Math.PI * 2);
+    g.fill();
     return c;
   })();
 
@@ -100,18 +146,21 @@ export function createHeroSnow(
 
   function flake(anyY: boolean): Flake {
     const z = Math.random();
-    const near = z > 0.92;
+    const near = z > 0.9;
+    const crystal = z > 0.55 && Math.random() > 0.35;
     return {
       x: Math.random() * W,
       y: anyY ? Math.random() * Hh : -12 - Math.random() * 60,
       z,
       near,
-      r: near ? 4 + Math.random() * 5 : 0.8 + z * 2.3,
-      a: near ? 0.2 + Math.random() * 0.25 : 0.42 + z * 0.52,
-      vy: near ? 1.5 + Math.random() * 0.6 : 0.3 + z * 1.05,
+      crystal,
+      r: near ? 5 + Math.random() * 8 : crystal ? 2.2 + z * 3.2 : 0.7 + z * 1.8,
+      a: near ? 0.14 + Math.random() * 0.22 : crystal ? 0.35 + z * 0.45 : 0.38 + z * 0.48,
+      vy: near ? 1.4 + Math.random() * 0.7 : 0.28 + z * 1.02,
       ph: Math.random() * 6.28,
       sw: 0.3 + Math.random() * 0.9,
       vis: 0,
+      rot: Math.random() * 6.28,
     };
   }
 
@@ -182,16 +231,31 @@ export function createHeroSnow(
       }
       if (f.x > W + 20) f.x = -20;
       else if (f.x < -20) f.x = W + 20;
-      const s = f.r * 2.6;
-      const stretch = Math.min(60, Math.abs(wind) * (0.6 + f.z * 2.4));
+      const s = f.r * (f.crystal ? 2.4 : 2.6);
+      const stretch = f.crystal ? 0 : Math.min(60, Math.abs(wind) * (0.6 + f.z * 2.4));
+      const img = f.crystal ? crystalSprite : softSprite;
       ctx.globalAlpha = f.a * f.vis;
-      ctx.drawImage(
-        sprite,
-        f.x - s / 2 - (wind > 0 ? stretch : 0),
-        f.y - s / 2,
-        s + stretch,
-        s,
-      );
+      if (f.near) {
+        ctx.filter = `blur(${1.2 + f.r * 0.15}px)`;
+      } else {
+        ctx.filter = "none";
+      }
+      if (f.crystal) {
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.rot + Math.sin(f.ph) * 0.08);
+        ctx.drawImage(img, -s / 2, -s / 2, s, s);
+        ctx.restore();
+      } else {
+        ctx.drawImage(
+          img,
+          f.x - s / 2 - (wind > 0 ? stretch : 0),
+          f.y - s / 2,
+          s + stretch,
+          s,
+        );
+      }
+      ctx.filter = "none";
     }
     ctx.globalAlpha = 1;
     raf = requestAnimationFrame(frame);

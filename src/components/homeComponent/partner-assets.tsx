@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { SeasonSectionDecor } from "@/components/season/season-section-decor";
 
 type AssetTab = "trucks" | "warehouse";
 
@@ -11,9 +12,10 @@ export function PartnerAssets() {
   const [asset, setAsset] = useState<AssetTab>("trucks");
 
   return (
-    <section className="group bg-[#1d3e53] text-white">
-      <div className="mx-auto w-full max-w-[1280px] px-6 py-14 md:py-20">
-        <h2 className=" text-3xl font-medium leading-tight md:text-4xl lg:text-[36px] lg:leading-[1.15]">
+    <section className="group relative overflow-visible bg-[#1d3e53] text-white">
+      <SeasonSectionDecor variant="bow" />
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 py-14 md:py-20">
+        <h2 className="text-3xl font-medium leading-tight md:max-w-[92%] md:pr-28 lg:max-w-none lg:pr-0 md:text-4xl lg:text-[36px] lg:leading-[1.15]">
           Leveraging your assets with us comes with simplicity and efficiency
           tailored to your growth and business
         </h2>

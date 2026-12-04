@@ -12,6 +12,11 @@ import {
   clampIndex,
   scrollYForSlideIndex
 } from "./business-carousel-scroll-math";
+import { SeasonBusinessCarouselGarland } from "@/components/season/season-business-carousel-garland";
+import {
+  SEASON_CAROUSEL_GARLAND_PARALLAX,
+  garlandShiftPx,
+} from "@/lib/season-carousel-garland-motion";
 
 type Slide = {
   title: React.ReactNode;
@@ -129,6 +134,7 @@ export function BusinessCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
   const fallbackScrollerRef = useRef<HTMLDivElement>(null);
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
+  const garlandTrackRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const useFallbackCarousel = reduceMotion === true;
   const [activeIndex, setActiveIndex] = useState(0);
@@ -196,6 +202,11 @@ export function BusinessCarousel() {
       const w = el.clientWidth;
       if (w <= 0) return;
       setActiveIndex(clampIndex(Math.round(el.scrollLeft / w), slideCount));
+      const garland = garlandTrackRef.current;
+      if (garland) {
+        const shift = garlandShiftPx(-el.scrollLeft);
+        garland.style.transform = `translate3d(${shift}px, 0, 0)`;
+      }
     };
     onScroll();
     el.addEventListener("scroll", onScroll, { passive: true });
@@ -219,25 +230,44 @@ export function BusinessCarousel() {
 
       gsap.set(track, { x: 0 });
 
-      const tween = gsap.to(track, {
-        x: () => -slideWidthPx() * (n - 1),
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          /* Match sticky SiteHeader (h-[72px]) so pin math aligns with visible viewport */
-          start: "top 72px",
-          end: () => `+=${slideWidthPx() * (n - 1)}`,
-          pin: true,
-          pinSpacing: true,
-          scrub: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const next = activeIndexFromScrollProgress(self.progress, n);
-            setActiveIndex((prev) => (prev === next ? prev : next));
-          },
+      const scrollDistance = () => slideWidthPx() * (n - 1);
+
+      const scrollTriggerConfig = {
+        trigger: section,
+        /* Match sticky SiteHeader (h-[72px]) so pin math aligns with visible viewport */
+        start: "top 72px",
+        end: () => `+=${scrollDistance()}`,
+        pin: true,
+        pinSpacing: true,
+        scrub: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self: ScrollTrigger) => {
+          const next = activeIndexFromScrollProgress(self.progress, n);
+          setActiveIndex((prev) => (prev === next ? prev : next));
         },
+      };
+
+      const tween = gsap.to(track, {
+        x: () => -scrollDistance(),
+        ease: "none",
+        scrollTrigger: scrollTriggerConfig,
       });
+
+      const garlandTrack = garlandTrackRef.current;
+      if (garlandTrack) {
+        gsap.to(garlandTrack, {
+          x: () => -scrollDistance() * SEASON_CAROUSEL_GARLAND_PARALLAX,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: scrollTriggerConfig.start,
+            end: scrollTriggerConfig.end,
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        });
+      }
 
       scrollTriggerRef.current = tween.scrollTrigger ?? null;
     }, section);
@@ -280,10 +310,11 @@ export function BusinessCarousel() {
         aria-label="Business highlights"
         aria-live="polite"
         onKeyDown={onKeyDown}
-        className="bg-white outline-none focus-visible:ring-2 focus-visible:ring-[#1C4863] focus-visible:ring-offset-2"
+        className="relative overflow-visible bg-white outline-none focus-visible:ring-2 focus-visible:ring-[#1C4863] focus-visible:ring-offset-2"
       >
         <div className="mx-auto">
           <div ref={pinWrapRef} className="relative w-full overflow-hidden">
+            <SeasonBusinessCarouselGarland ref={garlandTrackRef} />
             <div
               ref={fallbackScrollerRef}
               className="flex w-full snap-x snap-mandatory overflow-x-auto scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -337,10 +368,11 @@ export function BusinessCarousel() {
       aria-label="Business highlights"
       aria-live="polite"
       onKeyDown={onKeyDown}
-      className="bg-white outline-none focus-visible:ring-2 focus-visible:ring-[#1C4863] focus-visible:ring-offset-2"
+      className="relative overflow-visible bg-white outline-none focus-visible:ring-2 focus-visible:ring-[#1C4863] focus-visible:ring-offset-2"
     >
       <div className="mx-auto">
         <div ref={pinWrapRef} className="relative w-full overflow-hidden">
+          <SeasonBusinessCarouselGarland ref={garlandTrackRef} />
           <div
             ref={trackRef}
             className="flex will-change-transform"

@@ -55,7 +55,7 @@ export function SeasonRibbon() {
     <div id="xmas-ribbon" className="xmas-ribbon">
       <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-6 py-2 text-[12px] md:text-[13px]">
         <p className="min-w-0 truncate">
-          <span className="star mr-2" aria-hidden>
+          <span className="star xmas-twinkle mr-2" aria-hidden>
             &#10022;
           </span>
           <span className="md:hidden">Season&apos;s greetings from Haul247.</span>

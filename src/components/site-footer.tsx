@@ -237,11 +237,11 @@ export function SiteFooter() {
       <div className="border-t border-white/80">
         {seasonDesign ? (
           <p className="xmas-greeting festive-only block mx-auto max-w-6xl px-6 pt-6 text-center text-sm">
-            <span className="star mr-2" aria-hidden>
+            <span className="star xmas-twinkle mr-2" aria-hidden>
               &#10022;
             </span>
             Merry Christmas and a prosperous New Year from the Haul247 team.
-            <span className="star ml-2" aria-hidden>
+            <span className="star xmas-twinkle xmas-twinkle--delayed ml-2" aria-hidden>
               &#10022;
             </span>
           </p>

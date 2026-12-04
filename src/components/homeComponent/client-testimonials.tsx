@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { SeasonSectionDecor } from "@/components/season/season-section-decor";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -39,8 +40,9 @@ const testimonials = [
 
 export function ClientTestimonials() {
   return (
-    <section className="bg-[#f5f7f9] py-16 md:py-20">
-      <div className="mx-auto w-full max-w-[1280px] px-6">
+    <section className="relative overflow-visible bg-[#f5f7f9] py-16 md:py-20">
+      <SeasonSectionDecor variant="bauble" />
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6">
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}

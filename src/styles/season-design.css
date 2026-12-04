@@ -1,3 +1,5 @@
+@import "./season-ornaments.css";
+
 html.festive {
   --xmas-gold: #e6b450;
   --xmas-cranberry: #c7394b;
@@ -23,8 +25,33 @@ html.festive .festive-only.block {
 }
 
 .xmas-ribbon {
-  background: var(--xmas-ink);
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    #0e3a52 0%,
+    var(--xmas-ink) 65%,
+    #091f2e 100%
+  );
   color: #ffffffdb;
+  box-shadow: 0 8px 24px rgba(12, 49, 71, 0.25);
+}
+
+.xmas-ribbon::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  opacity: 0.85;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--xmas-gold) 22%,
+    var(--xmas-cranberry) 50%,
+    var(--xmas-gold) 78%,
+    transparent 100%
+  );
 }
 
 .xmas-ribbon a {
@@ -53,7 +80,7 @@ html.festive .festive-only.block {
 }
 
 .logo-hat {
-  filter: drop-shadow(0 1px 1px #0000002e);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35));
   width: 30px;
   position: absolute;
   top: -9px;
@@ -188,4 +215,331 @@ html.festive .festive-only.block {
   opacity: 0;
   transform: scale(0.96);
   pointer-events: none;
+}
+
+/* ─── Cozy ambient layer (subtle, sitewide) ───────────────── */
+
+.season-warm-ambience {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 90% 55% at 50% -12%,
+      rgba(230, 180, 80, 0.09),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 100% 55%,
+      rgba(199, 57, 75, 0.05),
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 0% 72%,
+      rgba(46, 122, 90, 0.06),
+      transparent 48%
+    );
+}
+
+.season-warm-ambience__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(52px);
+  opacity: 0.45;
+  animation: season-orb-drift 22s ease-in-out infinite alternate;
+}
+
+.season-warm-ambience__orb--1 {
+  width: 220px;
+  height: 220px;
+  top: 8%;
+  left: 12%;
+  background: rgba(230, 180, 80, 0.35);
+}
+
+.season-warm-ambience__orb--2 {
+  width: 180px;
+  height: 180px;
+  top: 55%;
+  right: 8%;
+  background: rgba(199, 57, 75, 0.22);
+  animation-duration: 28s;
+  animation-delay: -6s;
+}
+
+.season-warm-ambience__orb--3 {
+  width: 160px;
+  height: 160px;
+  bottom: 12%;
+  left: 22%;
+  background: rgba(46, 122, 90, 0.2);
+  animation-duration: 26s;
+  animation-delay: -12s;
+}
+
+@keyframes season-orb-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(12px, -18px, 0) scale(1.08);
+  }
+}
+
+/* ─── Inner pages — soft season (not home) ───────────────── */
+
+.season-subtle-page {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.season-subtle-page__wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 85% 45% at 50% -6%,
+      rgba(230, 180, 80, 0.1),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 42% 38% at 100% 20%,
+      rgba(46, 122, 90, 0.07),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 40% 35% at 0% 85%,
+      rgba(199, 57, 75, 0.06),
+      transparent 55%
+    );
+}
+
+.season-subtle-page__corner {
+  position: absolute;
+  font-size: 14px;
+  line-height: 1;
+  color: rgba(230, 180, 80, 0.42);
+  text-shadow: 0 0 14px rgba(230, 180, 80, 0.35);
+}
+
+.season-subtle-page__corner--tl {
+  top: calc(72px + 3.25rem);
+  left: 1.25rem;
+}
+
+.season-subtle-page__corner--br {
+  right: 1rem;
+  bottom: 2rem;
+}
+
+.season-subtle-page__flake-fall {
+  position: absolute;
+  top: -4%;
+  line-height: 1;
+  font-weight: 500;
+  animation: season-subtle-flake-fall 20s linear infinite;
+  will-change: transform;
+}
+
+.season-subtle-page__flake-fall--interactive {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.season-subtle-page__flake-parallax {
+  position: relative;
+  transition: transform 0.45s ease-out;
+  will-change: transform;
+}
+
+.season-subtle-page__flake {
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 1;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease,
+    filter 0.25s ease;
+}
+
+/* Visible on white / light sections */
+.season-subtle-page__flake--on-light {
+  mix-blend-mode: multiply;
+  color: rgba(28, 72, 99, 0.48);
+}
+
+/* Visible on navy / dark sections */
+.season-subtle-page__flake--on-dark {
+  mix-blend-mode: screen;
+  color: rgba(255, 238, 195, 0.78);
+  opacity: 0.55;
+}
+
+.season-subtle-page__flake-fall--interactive:hover .season-subtle-page__flake--on-light {
+  color: rgba(28, 72, 99, 0.72);
+  transform: scale(1.2) rotate(-12deg);
+}
+
+.season-subtle-page__flake-fall--interactive:hover .season-subtle-page__flake--on-dark {
+  opacity: 0.92;
+  color: #fff8e8;
+  transform: scale(1.2) rotate(12deg);
+  filter: drop-shadow(0 0 6px rgba(255, 220, 140, 0.65));
+}
+
+@keyframes season-subtle-flake-fall {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate3d(8px, 105vh, 0) rotate(220deg);
+  }
+}
+
+/* ─── Ribbon & header polish ──────────────────────────────── */
+
+html.festive #site-header {
+  box-shadow:
+    0 1px 0 rgba(230, 180, 80, 0.12),
+    0 6px 20px rgba(12, 49, 71, 0.06);
+}
+
+/* ─── Home hero golden wash ───────────────────────────────── */
+
+.festive-hero-warmth {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+  radial-gradient(
+    ellipse 70% 65% at 18% 35%,
+    rgba(230, 180, 80, 0.14),
+    transparent 62%
+  ),
+  radial-gradient(
+    ellipse 50% 50% at 85% 20%,
+    rgba(255, 242, 210, 0.08),
+    transparent 55%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* ─── Twinkle accents ─────────────────────────────────────── */
+
+@keyframes xmas-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 0 rgba(230, 180, 80, 0));
+  }
+
+  50% {
+    opacity: 0.65;
+    filter: drop-shadow(0 0 6px rgba(230, 180, 80, 0.45));
+  }
+}
+
+.xmas-twinkle {
+  display: inline-block;
+  animation: xmas-twinkle 2.8s ease-in-out infinite;
+}
+
+.xmas-twinkle--delayed {
+  animation-delay: 1.35s;
+}
+
+/* ─── Footer warmth ───────────────────────────────────────── */
+
+html.festive #site-footer {
+  background: linear-gradient(
+    180deg,
+    #1c4863 0%,
+    #183f56 55%,
+    #142f42 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 242, 210, 0.08);
+}
+
+html.festive #site-footer .border-t {
+  border-color: rgba(255, 242, 210, 0.22);
+  background: linear-gradient(
+    180deg,
+    rgba(230, 180, 80, 0.04) 0%,
+    transparent 100%
+  );
+}
+
+.xmas-greeting {
+  text-shadow: 0 0 24px rgba(230, 180, 80, 0.12);
+  letter-spacing: 0.01em;
+}
+
+/* ─── Loader cozy glow ────────────────────────────────────── */
+
+.season-entry-loader {
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 50% 45%,
+      rgba(230, 180, 80, 0.08),
+      transparent 65%
+    ),
+    #04090f;
+}
+
+.season-entry-loader .bar i {
+  box-shadow: 0 0 12px rgba(230, 180, 80, 0.35);
+}
+
+html.festive #logo-link .logo-hat,
+html.festive #footer-logo-link .logo-hat {
+  animation: logo-hat-wiggle 4.5s ease-in-out infinite;
+}
+
+@keyframes logo-hat-wiggle {
+  0%,
+  100% {
+    transform: rotate(-18deg);
+  }
+
+  50% {
+    transform: rotate(-14deg) translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-warm-ambience__orb,
+  .season-subtle-page__flake-fall {
+    animation: none;
+  }
+
+  .season-subtle-page__flake--on-light {
+    mix-blend-mode: normal;
+    color: rgba(28, 72, 99, 0.5);
+  }
+
+  .season-subtle-page__flake--on-dark {
+    mix-blend-mode: normal;
+    opacity: 0.35;
+    color: rgba(230, 180, 80, 0.85);
+  }
+
+  .xmas-twinkle,
+  .get-in-touch-tree__spark,
+  html.festive #logo-link .logo-hat,
+  html.festive #footer-logo-link .logo-hat {
+    animation: none;
+  }
+
+  .festive-hero-warmth {
+    mix-blend-mode: normal;
+    opacity: 0.85;
+  }
 }
