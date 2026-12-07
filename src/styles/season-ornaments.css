@@ -709,25 +709,33 @@
 }
 
 .season-ornament--wreath {
-  top: 0.35rem;
-  right: clamp(0.35rem, 2.5vw, 1.25rem);
+  top: -0.35rem;
+  right: clamp(0.2rem, 1.5vw, 0.85rem);
   left: auto;
-  width: clamp(72px, 22vw, 168px);
+  width: clamp(52px, 16vw, 80px);
   animation: season-ornament-float 6s ease-in-out infinite;
+}
+
+@media (min-width: 640px) {
+  .season-ornament--wreath {
+    top: -0.65rem;
+    right: 0.45rem;
+    width: clamp(58px, 11vw, 88px);
+  }
 }
 
 @media (min-width: 768px) {
   .season-ornament--wreath {
-    top: 0.5rem;
-    width: clamp(96px, 14vw, 168px);
+    top: -0.45rem;
+    width: clamp(72px, 10vw, 112px);
   }
 }
 
 @media (min-width: 1024px) {
   .season-ornament--wreath {
-    top: 0.65rem;
+    top: 0.15rem;
     right: 1.5rem;
-    width: 168px;
+    width: 136px;
   }
 }
 
